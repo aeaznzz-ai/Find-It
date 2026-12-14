@@ -1,0 +1,411 @@
+/* FONTS (needs internet; falls back to Georgia/Arial) */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap');
+
+/* COLORS & FONTS */
+:root {
+  --bg: #EEF3EF;        /* mint-white: page background */
+  --surface: #FFFFFF;   /* cards, boxes, header, footer */
+  --sage: #D5E3D7;      /* hero, photo placeholders */
+  --border: #DCE5DE;    /* thin borders */
+  --field: #F3F6F3;     /* inputs, light buttons */
+  --green: #0F4030;     /* deep forest green: buttons, logo, accents */
+  --green-2: #1B5A45;   /* hover */
+  --text: #14231C;      /* main text */
+  --muted: #5E7066;     /* secondary text */
+
+  --heading: "DM Serif Display", Georgia, serif;
+  --body: "DM Sans", Arial, sans-serif;
+
+  color-scheme: light;
+}
+
+/* BASE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: var(--body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+/* Makes the "hidden" attribute always work */
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading);
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* HEADER */
+header {
+  background: var(--surface);
+  color: var(--text);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+header .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header a {
+  color: var(--green);
+  text-decoration: none;
+  font-family: var(--body);
+  font-size: .95rem;
+  font-weight: 500;
+}
+
+header a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.logo {
+  font-size: 1.8rem;
+  color: var(--green) !important;
+  font-family: var(--heading) !important;
+  font-weight: 400 !important;
+}
+
+/* HERO */
+.hero {
+  background: var(--sage);
+  color: var(--green);
+  padding: 72px 0;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  max-width: 16ch;
+  line-height: 1.1;
+}
+
+.hero p {
+  margin: 16px 0 0;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.05rem;
+  max-width: 52ch;
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  gap: 14px;
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+
+.stat {
+  flex: 1;
+  min-width: 140px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.stat b {
+  font-family: var(--heading);
+  font-size: 2.4rem;
+  display: block;
+  font-weight: 400;
+  color: var(--green);
+  line-height: 1.1;
+}
+
+/* FORM ELEMENTS (fonts, inputs, buttons) */
+.stat span,
+label,
+.meta,
+button,
+input,
+select,
+textarea,
+table {
+  font-family: var(--body);
+  font-size: .95rem;
+}
+
+.stat span,
+.meta {
+  color: var(--muted);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+label {
+  display: block;
+  margin: 14px 0 5px;
+  color: var(--muted);
+}
+
+button,
+.btn {
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  padding: 11px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  transition: background .2s;
+}
+
+button:hover {
+  background: var(--green-2);
+}
+
+button.light {
+  background: var(--field);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+button.light:hover {
+  background: var(--sage);
+}
+
+button.red {
+  background: #b3473f;
+  color: #fff;
+}
+
+button.red:hover {
+  background: #c95a51;
+}
+
+/* ITEM CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+
+.card:hover {
+  border-color: var(--green);
+}
+
+.card .pic {
+  height: 160px;
+  background: var(--sage);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card .body {
+  padding: 14px;
+}
+
+.card h3 {
+  font-size: 1.3rem;
+  margin: 6px 0 2px;
+}
+
+.card.Claimed,
+.card.Returned {
+  opacity: .6;                   /* only works if public.js adds the status class */
+}
+
+/* STATUS BADGE */
+.badge {
+  font-family: var(--body);
+  font-size: .75rem;
+  font-weight: 700;
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: var(--green);
+  color: #fff;
+}
+
+.badge.Claimed {
+  background: var(--field);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.badge.Returned {
+  background: var(--sage);
+  color: var(--green);
+}
+
+/* MESSAGES (empty state, notice, error) */
+.empty {
+  padding: 40px;
+  text-align: center;
+  border: 1px dashed #A9C0AE;
+  border-radius: 16px;
+  color: var(--muted);
+}
+
+.notice {
+  border-left: 4px solid var(--green);
+  background: var(--surface);
+  padding: 14px;
+  margin: 16px 0;
+  border-radius: 0 12px 12px 0;
+  font-family: var(--body);
+  font-size: .95rem;
+}
+
+.error {
+  color: #b3473f;
+  font-family: var(--body);
+  font-size: .95rem;
+}
+
+/* DETAILS POP-UP (dialog) */
+dialog {
+  border: 0;
+  border-radius: 20px;
+  padding: 26px;
+  width: min(520px, 92vw);
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgba(15, 64, 48, .55);
+}
+
+dialog img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+/* FOOTER */
+footer {
+  background: var(--green);
+  color: var(--sage);
+  padding: 22px 0;
+  margin-top: 56px;
+  font-family: var(--body);
+  font-size: .85rem;
+}
+
+/* OFFICER PAGE (login box, table) */
+.box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 22px;
+  margin: 22px 0;
+  border-radius: 16px;
+}
+
+.login {
+  max-width: 360px;
+  margin: 60px auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  color: var(--green);
+  font-weight: 700;
+  background: var(--field);
+}
+
+.tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* MOBILE (screens 600px and below) */
+@media (max-width: 600px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 48px 0;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+}

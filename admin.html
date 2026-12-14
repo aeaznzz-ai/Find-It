@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Officer – FindIT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="wrap">
+      <a class="logo" href="index.html">FindIT Officer</a>
+      <span>
+        <a href="index.html">View public site</a> &nbsp;
+        <button id="logoutBtn" class="light" hidden>Log out</button>
+      </span>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== LOGIN ===== -->
+    <div class="box login" id="loginBox">
+      <h2 style="font-weight:500">Officer login</h2>
+
+      <form id="loginForm">
+        <label for="password">Password</label>
+        <input id="password" type="password" required>
+
+        <label style="display:flex;gap:6px;align-items:center">
+          <input type="checkbox" style="width:auto" onclick="password.type=this.checked?'text':'password'">
+          Show password
+        </label>
+
+        <p class="error" id="loginError"></p>
+        <button>Log in</button>
+      </form>
+    </div>
+
+    <!-- ===== DASHBOARD (shown after login) ===== -->
+    <div id="dashboard" hidden>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat"><b id="n1">0</b><span>Total</span></div>
+        <div class="stat"><b id="n2">0</b><span>Available</span></div>
+        <div class="stat"><b id="n3">0</b><span>Claimed</span></div>
+        <div class="stat"><b id="n4">0</b><span>Returned</span></div>
+      </div>
+
+      <!-- Add / edit form -->
+      <div class="box">
+        <h2 id="formTitle" style="font-weight:500">Add announcement</h2>
+
+        <form id="itemForm">
+          <label for="name">Item name</label>
+          <input id="name" required>
+
+          <label for="category">Category</label>
+          <select id="category"></select>
+
+          <label for="description">Description</label>
+          <textarea id="description" rows="3" required></textarea>
+
+          <label for="date">Date found</label>
+          <input id="date" type="date" required>
+
+          <label for="location">Location found</label>
+          <input id="location" required>
+
+          <label for="photo">Photo (leave empty when editing to keep the old photo)</label>
+          <input id="photo" type="file" accept="image/*">
+
+          <label for="claim">Claiming instructions</label>
+          <textarea id="claim" rows="2"></textarea>
+
+          <label for="itemStatus">Status</label>
+          <select id="itemStatus">
+            <option>Available</option>
+            <option>Claimed</option>
+            <option>Returned</option>
+          </select>
+
+          <p style="margin-top:14px">
+            <button>Save announcement</button>
+            <button type="button" class="light" id="cancelEdit" hidden>Cancel edit</button>
+          </p>
+        </form>
+      </div>
+
+      <!-- All announcements table (filled in by admin.js) -->
+      <h2 style="font-weight:500;margin-bottom:8px">All announcements</h2>
+
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Date found</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="wrap">Officer area</div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>
